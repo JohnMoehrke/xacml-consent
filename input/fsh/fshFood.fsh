@@ -41,13 +41,18 @@ Profile: FHIRConsentXACML
 Parent: Consent
 Id: fhir-consent-xacml
 Title: "FHIR Consent with XACML Policies"
-Description: "A FHIR Consent resource that references XACML policies for access control, without including any rules directly in the Consent. Therefore, it does not include any provisions directly within the Consent. The actual access rules are defined in the referenced XACML policy documents.
+Description: """
+A FHIR Consent resource that references XACML policies for access control, without including any rules directly in the Consent. Therefore, it does not include any provisions directly within the Consent. The actual access rules are defined in the referenced XACML policy documents.
 
-changes from R4 Consent:
+changes from R4-R6 Consent:
 - no scope element
-- policy element is now policyBasis
-- policyBasis has a reference to DocumentReference containing XACML policy
-- sourceReference is a DocumentReference containing patient specific XACML policy"
+- policy element is now policyBasis with either a .uri or .reference to DocumentReference containing XACML policy
+  - policyBasis.reference to DocumentReference containing XACML policy
+  - policyBaisis.uri to point at an external XACML policy
+- source[x] is now sourceReference or sourceAttachment
+  - sourceReference is a DocumentReference containing patient specific XACML policy
+  - sourceAttachment.url is a direct link to the patient specific XACML policy 
+"""
 * provision 0..0
 * category 1..1
   * coding 1..1 
@@ -66,6 +71,13 @@ changes from R4 Consent:
 * identifier contains XPS 1..* MS
 * identifier[XPS].type.coding.code = #oasis:names:tc:xacml:1.0:Policy/@PolicyId (exactly)
 * identifier[XPS].value 1..1
+* sourceAttachment MS
+  * ^comment = "The sourceAttachment element can be used to directly link to the patient specific XACML policy document. This is an alternative to using sourceReference."
+    * url 1..1
+      * ^comment = "The url field in sourceAttachment holds the direct link to the patient specific XACML policy document."
+    * contentType 1..1
+      * ^comment = "The contentType field specifies the MIME type of the XACML policy document, typically application/xacml+xml."
+    * contentType = #application/xacml+xml
 
 Instance: ExampleFHIRConsentXACMLreference
 InstanceOf: FHIRConsentXACML
@@ -75,11 +87,23 @@ Description: "An example instance of a FHIR Consent resource that references XAC
 * policyBasis[0].reference = Reference(xacml-overriding)
 * sourceAttachment.url = "http://example.org/policies/xacml-patient-consent-12345.xml"
 * status = #active
-* scope.coding = http://terminology.hl7.org/CodeSystem/consentscope#patient-privacy
 * category.coding = http://loinc.org#59284-0  "Consent Document"
 * category.text = "Consent Document with XACML Policies"
 * identifier[XPS].type.coding.code = #oasis:names:tc:xacml:1.0:Policy/@PolicyId
 * identifier[XPS].value = "consent-policy-set-12345"
+
+
+Instance: ExampleFHIRConsentXACMLcopyReference
+InstanceOf: FHIRConsentXACML
+Title: "Example FHIR Consent with reference and copy of XACML Policies"
+Description: "An example instance of a FHIR Consent resource that references XACML overriding policy for access, and a copy of the patient specific XACML policy is included as a DocumentReference."
+* subject = Reference(ex-patient)
+* policyBasis[0].uri = "http://example.org/policies/xacml-overriding.xml"
+* sourceReference = Reference(xacml-patient-consent-12345)
+* status = #active
+* category.coding = http://loinc.org#59284-0  "Consent Document"
+* category.text = "Consent Document with XACML Policies"
+
 
 Instance: ExampleFHIRConsentXACMLcopy
 InstanceOf: FHIRConsentXACML
@@ -100,7 +124,7 @@ Instance: xacml-overriding
 InstanceOf: DocumentReference
 Title: "DocumentReference of the XACML overriding policy"
 Description: "Example of a xml XACML overriding policy DocumentReference."
-//* content.attachment.contentType = #application/xml
+//* content.attachment.contentType = #application/xacml+xml
 * content.attachment.id = "ig-loader-xacml-overriding.xml"
 * status = #current
 * type.text = "XACML Overriding Policy Document"
@@ -114,7 +138,7 @@ Description: "Example of a xml XACML Consent policy for Patient 12345 in a Docum
 * status = #current
 * type.coding = http://loinc.org#59284-0  "Consent Document"
 * subject = Reference(ex-patient)
-//* content.attachment.contentType = #application/xml
+//* content.attachment.contentType = #application/xacml+xml
 * content.attachment.id = "ig-loader-xacml-consent.xml"
 * identifier[+].type.coding.code = #oasis:names:tc:xacml:1.0:Policy/@PolicyId
 * identifier[=].value = "consent-policy-set-12345"
