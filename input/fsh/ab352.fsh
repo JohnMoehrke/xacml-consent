@@ -111,18 +111,18 @@ Usage: #example
         // don't need to restate purpose as it is inherited from parent provision.
 // Note that R4 Consent does not address what rule applies if NONE of the provisions match. (R6 has a default rule at the top level)
 
-Instance: Consent-AB352-Example3
+Instance: Consent-AB352-Example4
 InstanceOf: Consent
-Title: "AB352 Organizational Privacy Consent - three deep"
+Title: "AB352 Organizational Privacy Consent - four deep"
 Description: """
 A FHIR Consent instance that is an explicit consent for AB 352 protected data, with provisions that reflect the statutory requirements, with auto-filter bypassed for in-state recipients, and exception for data from 2014.
 
 Breath first - not possible with R6 consent structure, but shown here for clarity.
 
-- permit TPO
-  - deny sensitive data [for TPO]
-  - permit in-state sensitive data [for TPO]
-    - deny in-state sensitive data from 2014
+- permit TPO for All data
+  - deny AB352sensitive data [for TPO] (essentially for out-of-state)
+    - permit in-state AB352 sensitive data [for TPO]
+      - deny in-state AB352 sensitive data from 2014
 """
 Usage: #example
 
@@ -149,7 +149,6 @@ Usage: #example
   * purpose[+] = http://terminology.hl7.org/CodeSystem/v3-ActReason#TREAT
   * purpose[+] = http://terminology.hl7.org/CodeSystem/v3-ActReason#HPAYMT
   * purpose[+] = http://terminology.hl7.org/CodeSystem/v3-ActReason#HOPERAT
-  * securityLabel[+] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N "Normal"
 
   * provision[0]
     * type = #deny
@@ -160,21 +159,21 @@ Usage: #example
     // Note this does leave ambiguous any R data that are not these three sensitivity tags.
     // don't need to restate purpose as it is inherited from parent provision.
 
-  * provision[1]
-    * type = #permit
-    // In-state recipient, are permitted to access the sensitive data
-    * extension[+].url = "http://hl7.org/fhir/StructureDefinition/consent-location"
-    * extension[=].valueReference = Reference(Location/ca-location) 
-    * securityLabel[+] = CS_Health_Sensitivity#ABORTION
-    * securityLabel[+] = CS_Health_Sensitivity#GENDER_AFFIRMING_CARE
-    * securityLabel[+] = CS_Health_Sensitivity#CONTRACEPTION
-        // don't need to restate purpose as it is inherited from parent provision.
     * provision[0]
-      * type = #deny
-      // In-state recipient, deny all data from 2014
-      * dataPeriod.start = "2014-01-01"
-      * dataPeriod.end = "2014-12-31"
-// Note that R4 Consent does not address what rule applies if NONE of the provisions match. (R6 has a default rule at the top level)
+      * type = #permit
+      // In-state recipient, are permitted to access the sensitive data
+      * extension[+].url = "http://hl7.org/fhir/StructureDefinition/consent-location"
+      * extension[=].valueReference = Reference(Location/ca-location) 
+      * securityLabel[+] = CS_Health_Sensitivity#ABORTION
+      * securityLabel[+] = CS_Health_Sensitivity#GENDER_AFFIRMING_CARE
+      * securityLabel[+] = CS_Health_Sensitivity#CONTRACEPTION
+          // don't need to restate purpose as it is inherited from parent provision.
+      * provision[0]
+        * type = #deny
+        // In-state recipient, deny all data from 2014
+        * dataPeriod.start = "2014-01-01"
+        * dataPeriod.end = "2014-12-31"
+  // Note that R4 Consent does not address what rule applies if NONE of the provisions match. (R6 has a default rule at the top level)
 
 Instance: Consent-AB352-Example-AllowAll
 InstanceOf: Consent
