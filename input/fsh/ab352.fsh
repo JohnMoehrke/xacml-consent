@@ -244,7 +244,6 @@ Title: "AB352 Segmentation Tags"
 Description: "ValueSet of security labels used to segment AB352-sensitive health information in meta.security."
 * ^status = #active
 * ^experimental = false
-* ^compose.inactive = true
 * codes from system CS_Health_Sensitivity
 
 Alias: $loinc = http://loinc.org
@@ -287,6 +286,7 @@ According to the site's AB 352 guidance, Health Net recommends that IT and Billi
 """
 * ^status = #active
 * ^experimental = false
+* ^compose.inactive = true
 
 // ------------------------------------------------------------
 // ICD-10-CM — Abortion-related diagnoses (Health Net CA)
@@ -403,6 +403,7 @@ Health Net's [bulletin 24-351](https://providerlibrary.healthnetcalifornia.com/)
 """
 * ^status = #active
 * ^experimental = false
+* ^compose.inactive = true
 
 // ------------------------------------------------------------
 // CPT CODES (from Health Net “Coding Implications” section)
@@ -562,6 +563,7 @@ This ValueSet does not include code recommendations from Health Net California. 
 """
 * ^status = #active
 * ^experimental = false
+* ^compose.inactive = true
 
 // ------------------------------------------------------------
 // LOINC — contraceptive method, history, counseling, education
