@@ -60,13 +60,11 @@ changes from R4-R6 Consent:
 * subject 1..1
 * subject only Reference(Patient)
 * policyBasis 1..1
-  * ^comment = "The policy element is used to reference XACML policy documents that define the access control rules. The 'reference' sub-element points to the location of the XACML policy document."
-  * reference only Reference(DocumentReference)
-/* R4 
-* source[x] 1..1 // Attachment containing the patient specific XACML policy document
-  * ^comment = "The sourceReference element points to a DocumentReference resource that contains the XACML policy document specific to the patient. This allows for the inclusion of patient-specific access control rules defined in XACML format."
-*/
-/* R6 */
+  * ^comment = "The policyBasis element is used to reference XACML policy documents that define the overriding access control rules."
+  * reference MS
+    * ^comment = "The policyBasis element can reference a DocumentReference resource that contains the XACML policy document."
+  * uri MS
+    * ^comment = "The policyBasis element can hold the uri/url to an external XACML policy document."
 * sourceReference MS // Attachment containing the patient specific XACML policy 
   * ^comment = "The sourceReference element points to a DocumentReference resource that contains a copy of the patient specific XACML policy document. This allows for the inclusion of patient-specific access control rules defined in XACML format."
 * sourceReference only Reference(DocumentReference)
@@ -77,7 +75,6 @@ changes from R4-R6 Consent:
     * contentType 1..1
       * ^comment = "The contentType field specifies the MIME type of the XACML policy document, typically application/xacml+xml."
     * contentType = #application/xacml+xml
-/* ! R6 */
 * identifier ^slicing.discriminator.type = #type
 * identifier ^slicing.discriminator.path = "type.coding.code"
 * identifier ^slicing.rules = #open
@@ -86,13 +83,12 @@ changes from R4-R6 Consent:
 * identifier[XPS].type.coding.code = #oasis:names:tc:xacml:1.0:Policy/@PolicyId (exactly)
 * identifier[XPS].value 1..1
 
-
 Instance: ExampleFHIRConsentXACMLreference
 InstanceOf: FHIRConsentXACML
 Title: "Example FHIR Consent with references to XACML Policies"
 Description: "An example instance of a FHIR Consent resource that references XACML policies for access, and does not include any rules directly in the Consent."
 * subject = Reference(ex-patient)
-* policyBasis[0].reference = Reference(xacml-overriding)
+* policyBasis[0].uri = "http://example.org/policies/xacml-overriding.xml"
 * sourceAttachment.url = "http://example.org/policies/xacml-patient-consent-12345.xml"
 * status = #active
 * category.coding = http://loinc.org#59284-0  "Consent Document"
@@ -120,7 +116,7 @@ InstanceOf: FHIRConsentXACML
 Title: "Example FHIR Consent with copy of XACML Policies"
 Description: "An example instance of a FHIR Consent resource that references XACML policies for access, and a copy of the patient specific XACML policy is included as a DocumentReference."
 * subject = Reference(ex-patient)
-* policyBasis[0].uri = "http://example.org/policies/xacml-overriding.xml"
+* policyBasis[0].reference = Reference(xacml-overriding)
 * sourceReference = Reference(xacml-patient-consent-12345)
 * status = #active
 * category.coding = http://loinc.org#59284-0  "Consent Document"
@@ -152,4 +148,3 @@ Description: "Example of a xml XACML Consent policy for Patient 12345 in a Docum
 * content.attachment.id = "ig-loader-xacml-consent.xml"
 * identifier[+].type.coding.code = #oasis:names:tc:xacml:1.0:Policy/@PolicyId
 * identifier[=].value = "consent-policy-set-12345"
-

@@ -11,7 +11,6 @@ This IG is founded on HL7 FHIR Revision {{site.data.fhir.version}} found at [{{s
 - [Generic XACML Consent example](generic.html)
 - [California AB352 XACML Consent example](ab352.html)
 
-
 ### Source
 
 The source code for this Implementation Guide can be found on [GitHub](https://github.com/JohnMoehrke/xacml-consent)
