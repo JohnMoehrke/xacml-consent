@@ -247,6 +247,7 @@ Title: "AB352 Segmentation Tags"
 Description: "ValueSet of security labels used to segment AB352-sensitive health information in meta.security."
 * ^status = #active
 * ^experimental = false
+* ^compose.inactive = true
 * codes from system CS_Health_Sensitivity
 
 Alias: $loinc = http://loinc.org
