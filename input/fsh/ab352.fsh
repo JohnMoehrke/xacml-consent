@@ -114,11 +114,9 @@ Title: "AB352 Organizational Privacy Consent - four deep"
 Description: """
 A FHIR Consent instance that is an explicit consent for AB 352 protected data, with provisions that reflect the statutory requirements, with auto-filter bypassed for in-state recipients, and exception for data from 2014.
 
-Breath first - not possible with R6 consent structure, but shown here for clarity.
-
-- permit TPO
-  - deny sensitive data [for TPO]
-    - permit in-state sensitive data [for TPO]
+- permit TPO for All data
+  - deny AB352 sensitive data [for TPO] (setup to deny non-california)
+    - permit in-state AB352 sensitive data [for TPO] (for in-state, auto-filter bypassed)
       - deny in-state sensitive data from 2014
 """
 Usage: #example
@@ -145,7 +143,6 @@ Usage: #example
   * purpose[+] = http://terminology.hl7.org/CodeSystem/v3-ActReason#TREAT
   * purpose[+] = http://terminology.hl7.org/CodeSystem/v3-ActReason#HPAYMT
   * purpose[+] = http://terminology.hl7.org/CodeSystem/v3-ActReason#HOPERAT
-  * securityLabel[+] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N "Normal"
 
   * provision[0]
     * securityLabel[+] = CS_Health_Sensitivity#ABORTION
