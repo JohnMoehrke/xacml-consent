@@ -10,7 +10,7 @@ This IG is founded on HL7 FHIR Revision {{site.data.fhir.version}} found at [{{s
 
 - [Generic XACML Consent example](generic.html)
 - [California AB352 XACML Consent example](ab352.html)
-
+- [Consent to or against AI use](ai.html)
 
 ### Source
 
